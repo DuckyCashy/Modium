@@ -4,7 +4,6 @@ import { OverlayScrollbars } from 'overlayscrollbars'
 import { computed, onMounted, onScopeDispose, ref } from 'vue'
 
 import { useTheme } from '@/composables/use-theme'
-import PrideFundraiserBanner from '@/features/campaigns/pride-fundraiser-banner.vue'
 import FriendsList from '@/features/friends/friends-list/index.vue'
 import AccountsCard from '@/features/minecraft-accounts/accounts-card.vue'
 import type { MinecraftAccountsActions } from '@/features/minecraft-accounts/context'
@@ -15,8 +14,6 @@ import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
 
 const props = defineProps<{
 	credentials: ModrinthCredentials | null | undefined
-	hasPlus: boolean
-	showAd: boolean
 	visible: boolean
 	requestSignIn: () => void
 }>()
@@ -128,9 +125,6 @@ const messages = defineMessages({
 							/>
 						</Suspense>
 					</div>
-					<PrideFundraiserBanner
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
-					/>
 					<NewsSidebar />
 				</div>
 			</div>
