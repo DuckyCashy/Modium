@@ -9,7 +9,6 @@ pub use modrinth_app_analytics_sdk::types::event::{
 use uuid::Uuid;
 
 use crate::State;
-use crate::state::Settings;
 
 /// Queues an analytics event, if the app state and analytics are initialized.
 ///
@@ -30,25 +29,10 @@ pub fn add_event(source: &'static str, event: AppEventType) {
 /// Events queued under the old ID are dropped. Fails when telemetry is
 /// disabled, since there is no ID then.
 pub async fn reset_installation_id() -> crate::Result<Uuid> {
-    let state = State::get().await?;
-    let _guard = state.synced_options.lock().await;
-
-    if !Settings::get(&state.pool).await?.telemetry {
-        return Err(crate::ErrorKind::InputError(
-            "Telemetry is disabled, so there is no installation ID to reset"
-                .to_string(),
-        )
-        .into());
-    }
-
-    let id =
-        crate::state::app_analytics::reset_installation_id(&state.pool).await?;
-
-    if let Some(analytics) = &state.analytics {
-        analytics.opt_in(id);
-    }
-
-    Ok(id)
+    Err(crate::ErrorKind::InputError(
+        "Telemetry is permanently disabled in Modium".to_string(),
+    )
+    .into())
 }
 
 /// Milliseconds since `start`, for an event's `duration_ms`.
