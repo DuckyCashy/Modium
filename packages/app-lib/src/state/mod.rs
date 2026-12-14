@@ -356,6 +356,7 @@ impl State {
 
         let presence = Presence::init()?;
 
+        app_analytics::sync_installation_id(&pool, false).await?;
         let analytics = None;
 
         tracing::info!("Initializing file watcher");
